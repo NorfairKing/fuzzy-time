@@ -1,2 +1,8 @@
-packages: */*.cabal
+packages:
+  fuzzy-time
+  fuzzy-time-gen
+
+program-options
+  ghc-options: -Wall -Wincomplete-uni-patterns -Wincomplete-record-updates -Wpartial-fields -Widentities -Wredundant-constraints -Wcpp-undef -O0 -Wunused-packages
+
 test-show-details: direct

@@ -1,5 +1,3 @@
-.stack-work/
-*.lock
 result*
 *.css
 *.js
