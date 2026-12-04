@@ -7,6 +7,7 @@
     pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
     validity.url = "github:NorfairKing/validity";
     validity.flake = false;
+    release-to-hackage.url = "github:NorfairKing/release-to-hackage";
   };
 
   outputs =
@@ -16,6 +17,7 @@
     , nixpkgs-25_11
     , validity
     , pre-commit-hooks
+    , release-to-hackage
     }:
     let
       system = "x86_64-linux";
@@ -31,7 +33,11 @@
     {
       overrides.${system} = pkgs.callPackage ./nix/overrides.nix { };
       overlays.${system} = import ./nix/overlay.nix;
-      packages.${system} = haskellPackages.fuzzyTimePackages;
+      packages.${system} = haskellPackages.fuzzyTimePackages // {
+        release-to-hackage = release-to-hackage.lib.${system}.makeHackageRelease {
+          packages = haskellPackages.fuzzyTimePackages;
+        };
+      };
       checks.${system} =
         let
           backwardCompatibilityCheckFor = nixpkgs: (haskellPackagesFor nixpkgs).fuzzyTimeRelease;
